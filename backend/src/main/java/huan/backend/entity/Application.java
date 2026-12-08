@@ -30,7 +30,7 @@ public class Application {
     @Builder.Default
     private Status status = Status.PENDING;
 
-    @Column(name = "created_sate", nullable = false)
+    @Column(name = "created_date", nullable = false)
     private LocalDate createdDate;
 
     @ManyToOne(fetch = FetchType.LAZY)

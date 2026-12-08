@@ -2,7 +2,6 @@ package huan.backend.controller;
 
 import huan.backend.dto.request.ChangePasswordRequest;
 import huan.backend.dto.request.UpdateUserRequest;
-import huan.backend.dto.request.UpdateUserRoleRequest;
 import huan.backend.dto.response.PageResponse;
 import huan.backend.dto.response.UserResponse;
 import huan.backend.service.UserService;
@@ -49,14 +48,6 @@ public class UserController {
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<UserResponse> getUserById(@PathVariable Long id) {
         return ResponseEntity.ok(userService.getUserById(id));
-    }
-
-    @PatchMapping("/{id}/role")
-    @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<UserResponse> updateUserRole(
-            @PathVariable Long id,
-            @Valid @RequestBody UpdateUserRoleRequest request) {
-        return ResponseEntity.ok(userService.updateUserRole(id, request));
     }
 
     @DeleteMapping("/{id}")

@@ -2,7 +2,6 @@ package huan.backend.service;
 
 import huan.backend.dto.request.ChangePasswordRequest;
 import huan.backend.dto.request.UpdateUserRequest;
-import huan.backend.dto.request.UpdateUserRoleRequest;
 import huan.backend.dto.response.PageResponse;
 import huan.backend.dto.response.UserResponse;
 import huan.backend.entity.User;
@@ -73,13 +72,6 @@ public class UserService {
     public UserResponse getUserById(Long id) {
         User user = findUserOrThrow(id);
         return userMapper.toResponse(user);
-    }
-
-    @Transactional
-    public UserResponse updateUserRole(Long id, UpdateUserRoleRequest request) {
-        User user = findUserOrThrow(id);
-        user.setRole(request.getRole());
-        return userMapper.toResponse(userRepository.save(user));
     }
 
     @Transactional

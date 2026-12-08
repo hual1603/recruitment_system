@@ -19,6 +19,5 @@ public class UserResponse {
     private String phone;
     private String avatarUrl;
     private Role role;
-    private Long companyId;
-    private String companyName;
+
 }

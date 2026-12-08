@@ -34,17 +34,12 @@ public class AuthService {
             throw new AppException(ErrorCode.USER_EXISTED);
         }
 
-        Role role = request.getRole() != null ? request.getRole() : Role.CANDIDATE;
-        if (role == Role.ADMIN) {
-            throw new AppException(ErrorCode.INVALID_ROLE);
-        }
-
         User user = User.builder()
                 .email(request.getEmail())
                 .passwordHash(passwordEncoder.encode(request.getPassword()))
                 .fullName(request.getFullName())
                 .phone(request.getPhone())
-                .role(role)
+                .role(Role.CANDIDATE)
                 .build();
 
         User savedUser = userRepository.save(user);
@@ -53,8 +48,7 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-        );
+                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
