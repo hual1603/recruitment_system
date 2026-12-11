@@ -118,6 +118,13 @@ public class JobService {
         List<JobResponse> content = page.getContent().stream()
                 .map(jobMapper::toResponse)
                 .toList();
-        return PageResponse.of(page, content);
+        return PageResponse.<JobResponse>builder()
+                .data(content)
+                .page(page.getNumber())
+                .size(page.getSize())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
     }
+
 }

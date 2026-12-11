@@ -65,7 +65,13 @@ public class UserService {
         List<UserResponse> content = page.getContent().stream()
                 .map(userMapper::toResponse)
                 .toList();
-        return PageResponse.of(page, content);
+        return PageResponse.<UserResponse>builder()
+                .data(content)
+                .page(page.getNumber())
+                .size(page.getSize())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
     }
 
     @Transactional(readOnly = true)

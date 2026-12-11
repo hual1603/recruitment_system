@@ -38,7 +38,13 @@ public class CompanyService {
         List<CompanyResponse> content = page.getContent().stream()
                 .map(companyMapper::toResponse)
                 .toList();
-        return PageResponse.of(page, content);
+        return PageResponse.<CompanyResponse>builder()
+                .data(content)
+                .page(page.getNumber())
+                .size(page.getSize())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
     }
 
     @Transactional(readOnly = true)

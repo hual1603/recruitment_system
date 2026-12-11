@@ -122,6 +122,12 @@ public class ApplicationService {
         List<ApplicationResponse> content = page.getContent().stream()
                 .map(applicationMapper::toResponse)
                 .toList();
-        return PageResponse.of(page, content);
+        return PageResponse.<ApplicationResponse>builder()
+                .data(content)
+                .page(page.getNumber())
+                .size(page.getSize())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
     }
 }

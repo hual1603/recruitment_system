@@ -8,7 +8,6 @@ import huan.backend.entity.User;
 import huan.backend.enums.ErrorCode;
 import huan.backend.enums.Role;
 import huan.backend.exception.AppException;
-import huan.backend.mapper.UserMapper;
 import huan.backend.repository.UserRepository;
 import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +25,6 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JWTService jwtService;
-    private final UserMapper userMapper;
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
@@ -78,7 +76,8 @@ public class AuthService {
         return AuthResponse.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
-                .user(userMapper.toResponse(user))
+                .id(user.getId())
+                .role(user.getRole())
                 .build();
     }
 }
