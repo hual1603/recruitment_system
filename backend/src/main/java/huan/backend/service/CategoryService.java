@@ -2,6 +2,8 @@ package huan.backend.service;
 
 import huan.backend.dto.request.CategoryRequest;
 import huan.backend.dto.response.CategoryResponse;
+import huan.backend.dto.response.JobResponse;
+import huan.backend.dto.response.PageResponse;
 import huan.backend.entity.Category;
 import huan.backend.enums.ErrorCode;
 import huan.backend.exception.AppException;
@@ -29,26 +31,26 @@ public class CategoryService {
                 .toList();
     }
 
-    @Transactional(readOnly = true)
-    public CategoryResponse getCategoryById(Long id) {
-        return categoryMapper.toResponse(findCategoryOrThrow(id));
-    }
+    // @Transactional(readOnly = true)
+    // public PageResponse<JobResponse> getCategoryById(Long id) {
+
+    // }
 
     @Transactional
     public CategoryResponse createCategory(CategoryRequest request) {
-        String normalizedName = request.getName().trim();
-        if (categoryRepository.existsByNameIgnoreCase(normalizedName)) {
+        String name = request.getName().trim();
+        if (categoryRepository.existsByNameIgnoreCase(name)) {
             throw new AppException(ErrorCode.CATEGORY_EXISTED);
         }
         Category category = Category.builder()
-                .name(normalizedName)
+                .name(name)
                 .build();
         return categoryMapper.toResponse(categoryRepository.save(category));
     }
 
     @Transactional
     public CategoryResponse updateCategory(Long id, CategoryRequest request) {
-        Category category = findCategoryOrThrow(id);
+        Category category = findCategory(id);
         String normalizedName = request.getName().trim();
         categoryRepository.findByNameIgnoreCase(normalizedName)
                 .filter(existing -> !existing.getId().equals(id))
@@ -62,14 +64,15 @@ public class CategoryService {
 
     @Transactional
     public void deleteCategory(Long id) {
-        Category category = findCategoryOrThrow(id);
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
         if (jobRepository.existsByCategoryId(id)) {
             throw new AppException(ErrorCode.CATEGORY_IN_USE);
         }
         categoryRepository.delete(category);
     }
 
-    public Category findCategoryOrThrow(Long id) {
+    public Category findCategory(Long id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
     }

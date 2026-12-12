@@ -24,10 +24,11 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getAllCategories());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long id) {
-        return ResponseEntity.ok(categoryService.getCategoryById(id));
-    }
+    // @GetMapping("/{id}/jobs")
+    // public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long
+    // id) {
+    // return ResponseEntity.ok(categoryService.getCategoryById(id));
+    // }
 
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")

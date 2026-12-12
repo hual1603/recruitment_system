@@ -70,7 +70,7 @@ public class JobService {
     public JobResponse createJob(JobRequest request) {
         User currentUser = userService.getCurrentUser();
         Company company = resolveCompanyForJobCreation(currentUser, request.getCompanyId());
-        Category category = categoryService.findCategoryOrThrow(request.getCategoryId());
+        Category category = categoryService.findCategory(request.getCategoryId());
 
         Job job = jobMapper.toEntity(request);
         job.setCompany(company);
@@ -85,7 +85,7 @@ public class JobService {
         Job job = findJobOrThrow(id);
         companyService.verifyCompanyOwnership(job.getCompany());
 
-        Category category = categoryService.findCategoryOrThrow(request.getCategoryId());
+        Category category = categoryService.findCategory(request.getCategoryId());
         jobMapper.updateEntity(job, request);
         job.setCategory(category);
 

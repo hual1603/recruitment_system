@@ -26,6 +26,6 @@ public class JobResponse {
     private String type;
     private Double experience;
     private LocalDate createdDate;
-    private CategoryResponse category;
-    private CompanyResponse company;
+    private Long categoryId;
+    private Long companyId;
 }

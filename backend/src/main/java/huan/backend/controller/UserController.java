@@ -21,17 +21,17 @@ public class UserController {
 
     private final UserService userService;
 
-    @GetMapping("/me")
+    @GetMapping("/profile")
     public ResponseEntity<UserResponse> getMyProfile() {
         return ResponseEntity.ok(userService.getMyProfile());
     }
 
-    @PutMapping("/me")
+    @PutMapping("/profile")
     public ResponseEntity<UserResponse> updateMyProfile(@Valid @RequestBody UpdateUserRequest request) {
         return ResponseEntity.ok(userService.updateMyProfile(request));
     }
 
-    @PutMapping("/me/password")
+    @PutMapping("/profile/password")
     public ResponseEntity<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
         userService.changePassword(request);
         return ResponseEntity.noContent().build();

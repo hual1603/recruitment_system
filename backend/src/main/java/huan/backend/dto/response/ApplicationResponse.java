@@ -25,5 +25,5 @@ public class ApplicationResponse {
     private String candidatePhone;
     private Long jobId;
     private String jobName;
-    private String companyName;
+
 }
