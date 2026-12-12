@@ -5,12 +5,17 @@ import huan.backend.dto.response.CategoryResponse;
 import huan.backend.dto.response.JobResponse;
 import huan.backend.dto.response.PageResponse;
 import huan.backend.entity.Category;
+import huan.backend.entity.Job;
 import huan.backend.enums.ErrorCode;
 import huan.backend.exception.AppException;
 import huan.backend.mapper.CategoryMapper;
+import huan.backend.mapper.JobMapper;
 import huan.backend.repository.CategoryRepository;
 import huan.backend.repository.JobRepository;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +28,7 @@ public class CategoryService {
     private final CategoryRepository categoryRepository;
     private final JobRepository jobRepository;
     private final CategoryMapper categoryMapper;
+    private final JobMapper jobMapper;
 
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategories() {
@@ -31,10 +37,20 @@ public class CategoryService {
                 .toList();
     }
 
-    // @Transactional(readOnly = true)
-    // public PageResponse<JobResponse> getCategoryById(Long id) {
+    public PageResponse<JobResponse> getCategoryById(Long id, Pageable pageable) {
+        Page<Job> page = categoryRepository.findByCategoryId(id, pageable);
+        List<JobResponse> content = page.getContent().stream()
+                .map(jobMapper::toResponse)
+                .toList();
+        return PageResponse.<JobResponse>builder()
+                .data(content)
+                .page(page.getNumber())
+                .size(page.getSize())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
 
-    // }
+    }
 
     @Transactional
     public CategoryResponse createCategory(CategoryRequest request) {
