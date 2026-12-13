@@ -2,9 +2,15 @@ package huan.backend.controller;
 
 import huan.backend.dto.request.CategoryRequest;
 import huan.backend.dto.response.CategoryResponse;
+import huan.backend.dto.response.JobResponse;
+import huan.backend.dto.response.PageResponse;
 import huan.backend.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,11 +30,12 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getAllCategories());
     }
 
-    // @GetMapping("/{id}/jobs")
-    // public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long
-    // id) {
-    // return ResponseEntity.ok(categoryService.getCategoryById(id));
-    // }
+    @GetMapping("/{id}/jobs")
+    public ResponseEntity<PageResponse<JobResponse>> getJobsByCategoryId(@PathVariable Long id,
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable) {
+
+        return ResponseEntity.ok(categoryService.getCategoryById(id, pageable));
+    }
 
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")
