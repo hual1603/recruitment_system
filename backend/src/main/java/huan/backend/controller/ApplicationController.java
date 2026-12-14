@@ -5,9 +5,13 @@ import huan.backend.dto.request.UpdateApplicationStatusRequest;
 import huan.backend.dto.response.ApplicationResponse;
 import huan.backend.dto.response.PageResponse;
 import huan.backend.enums.Status;
-import huan.backend.service.ApplicationService;
+import huan.backend.service.*;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import java.io.IOException;
+
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -15,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/applications")
@@ -22,6 +27,18 @@ import org.springframework.web.bind.annotation.*;
 public class ApplicationController {
 
     private final ApplicationService applicationService;
+    private final FileUploadService fileUploadService;
+
+    @PostMapping("/uploadFile")
+    public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file) {
+        try {
+            String savedFileName = fileUploadService.uploadFile(file);
+            return ResponseEntity.ok("Lưu file thành công: " + savedFileName);
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Lỗi hệ thống khi lưu file: " + e.getMessage());
+        }
+    }
 
     @PostMapping
     @PreAuthorize("hasAuthority('CANDIDATE')")

@@ -38,7 +38,7 @@ public class CategoryService {
     }
 
     public PageResponse<JobResponse> getCategoryById(Long id, Pageable pageable) {
-        Page<Job> page = categoryRepository.findByCategoryId(id, pageable);
+        Page<Job> page = jobRepository.findByCategoryId(id, pageable);
         List<JobResponse> content = page.getContent().stream()
                 .map(jobMapper::toResponse)
                 .toList();
